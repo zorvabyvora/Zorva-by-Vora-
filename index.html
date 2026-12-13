@@ -106,4 +106,14 @@ async function admin(){if(!sessionStorage.ac)sessionStorage.ac=prompt('Owner key
  app.innerHTML=`<h1>OWNER</h1><div class=c>Today $${s.today.s} (${s.today.c}) · Week $${s.week.s} · Month $${s.month.s} · Users ${s.users.length}</div>`+s.users.map(u=>`<div class=c>${esc(u.name)} · ${esc(u.email)} · $${u.sent_total} ${u.blocked?'⛔':''}${u.vip?'⭐':''}<br>${['block','unblock','vip','creator','company','delete'].map(a=>`<button style="width:auto" onclick="adm('${a}',${u.id})">${a}</button>`).join('')}</div>`).join('')+'<h3>Gifts</h3>'+s.gifts.map(g=>`<div class=c>${esc(g.level)} $${g.amount} ${esc(g.sender_name)} <button style="width:auto" onclick="dg('${g.id}')">delete gift</button></div>`).join('')+'<h3>Alerts</h3>'+s.alerts.map(a=>`<div class=c>${esc(a.kind)}: ${esc(a.body)}</div>`).join('')}
 const adm=async(action,id)=>{if(action=='company'){await api('/admin/company',{id,name:prompt('Company name'),logo:prompt('Logo https URL')});return admin()}await api(action=='creator'?'/admin/creator':'/admin/user',{action,id});admin()},dg=async id=>{await api('/admin/gift',{id});admin()};
 init();
-</script></body></html>
+</script></body></html><script>
+setTimeout(function(){
+  try{
+    var sp=document.getElementById('sp'); if(sp) sp.style.display='none';
+    var app=document.getElementById('app');
+    if(app && !app.innerHTML.trim()){
+      auth();
+    }
+  }catch(e){}
+},3000);
+</script>
