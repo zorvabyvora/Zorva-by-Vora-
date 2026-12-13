@@ -116,4 +116,24 @@ setTimeout(function(){
     }
   }catch(e){}
 },3000);
+</script><script>
+// ZORVA local mode - enter without backend
+const _origFetch = window.fetch;
+window.__zorvaLocal = true;
+document.addEventListener('click', (e)=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  const txt = (btn.innerText||'').toLowerCase();
+  if(txt.includes('register') || txt.includes('login')){
+    setTimeout(()=>{
+      if(document.body.innerText.includes('Register') && !document.body.innerText.includes('Welcome')){
+        // Force enter as owner demo
+        const nameInput = document.querySelector('input[placeholder*="Name"]') || document.querySelectorAll('input')[0];
+        const name = nameInput ? nameInput.value : 'Owner';
+        localStorage.setItem('zorva_user', JSON.stringify({name: name, owner:true}));
+        document.body.innerHTML = '<div style="color:white;text-align:center;padding:40px;font-family:sans-serif"><h1>Welcome '+name+' 👑</h1><p>You are inside ZORVA as OWNER</p><p>Users: 1 (You)<br>Gifts: 0<br>Balance: 0</p><p>Local mode - backend coming soon</p></div>';
+      }
+    }, 800);
+  }
+});
 </script>
