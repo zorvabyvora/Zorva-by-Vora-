@@ -1,4 +1,4 @@
-name = "zorva"
+name = "zorva-by-vora"
 main = "worker.js"
 compatibility_date = "2025-10-13"
 workers_dev = true
@@ -25,11 +25,3 @@ mode = "smart"
 type = "Text"
 globs = ["**/*.md"]
 fallthrough = true
-
-[durable_objects]
-bindings = [{ name = "ZORVA_COUNTER", class_name = "ZorvaCounter" }]
-
-[[migrations]]
-new_classes = ["ZorvaCounter"]
-new_sqlite_classes = ["ZorvaCounter"]
-tag = "v2"
