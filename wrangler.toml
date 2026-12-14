@@ -5,8 +5,8 @@ compatibility_date = "2026-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "zorva-db"
-database_id = "22a72d23-c288-484d-88ff-e2f57f118b2bd"
-
+database_id = "
+22a72d23-c288-484d-88ff-e2f57f18b2bd
 [[rules]]
 type = "Text"
 globs = ["**/*.html"]
