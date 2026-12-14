@@ -1,24 +1,36 @@
 name = "zorva"
 main = "worker.js"
-compatibility_date = "2026-11-01"
+compatibility_date = "2025-10-13"
+workers_dev = true
 
 [[d1_databases]]
 binding = "DB"
 database_name = "zorva-db"
-database_id = "
-22a72d23-c288-484d-88ff-e2f57f18b2bd
-[[rules]]
-type = "Text"
-globs = ["**/*.html"]
-fallthrough = true
+database_id = "22a72d23-c288-484d-88ff-e2f57f18b2bd"
+
+[vars]
+OWNER_EMAIL = "SupportZORVA@gmail.com"
+PUBLIC_BASE_URL = "https://zorva-by-vora.workers.dev"
 
 [triggers]
-crons = ["0 0 1 * *"]
+crons = ["0 0 * * *"]
 
-[[durable_objects.bindings]]
-name = "ROOM"
-class_name = "Room"
+[observability]
+enabled = true
+
+[placement]
+mode = "smart"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = true
 
 [[migrations]]
-tag = "v1"
-new_sqlite_classes = ["Room"]
+new_classes = ["ZorvaCounter"]
+new_sqlite_classes = ["ZorvaCounter"]
+old_tag = "v1"
+new_tag = "v2"
+
+[[durable_objects]]
+bindings = [{ name = "ZORVA_COUNTER", class_name = "ZorvaCounter" }]
