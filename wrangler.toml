@@ -23,7 +23,7 @@ mode = "smart"
 
 [[rules]]
 type = "Text"
-globs = ["**/*.md"]
+globs = ["**/*.html"]
 fallthrough = true
 
 [[durable_objects.bindings]]
