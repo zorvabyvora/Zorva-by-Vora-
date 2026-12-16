@@ -1,3 +1,4 @@
+
 name = "zorva-by-vora"
 main = "worker.js"
 compatibility_date = "2025-10-13"
@@ -25,10 +26,3 @@ mode = "smart"
 type = "Text"
 globs = ["**/*.html"]
 fallthrough = true
-
-[[durable_objects.bindings]]
-name = "ROOM"
-class_name = "Room"
-[exports.Room]
-type = "durable-object"
-storage = "sqlite"
