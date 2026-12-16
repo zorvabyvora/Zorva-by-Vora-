@@ -8,8 +8,8 @@ name = "ROOM"
 class_name = "Room"
 
 [[migrations]]
-new_classes = ["Room"]
-tag = "v1"
+new_sqlite_classes = ["Room"]
+tag = "v2"
 
 [[rules]]
 type = "Text"
