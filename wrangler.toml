@@ -1,3 +1,4 @@
+
 name = "zorva-by-vora"
 main = "worker.js"
 compatibility_date = "2024-01-01"
@@ -8,7 +9,7 @@ class_name = "Room"
 
 [[migrations]]
 new_classes = ["Room"]
-new_tag = "v1"
+tag = "v1"
 
 [[rules]]
 type = "Text"
@@ -19,7 +20,3 @@ fallthrough = true
 binding = "DB"
 database_name = "zorva-db"
 database_id = "22a72d23-c288-484d-88ff-e2f57f18b2bd"
-
-[exports.Room]
-type = "durable-object"
-storage = "sqlite"
