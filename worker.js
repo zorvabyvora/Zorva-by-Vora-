@@ -198,3 +198,4 @@ export default{async scheduled(ev,e,ctx){ctx.waitUntil(payout(e))},async fetch(r
   return J({ref:u.ref,today:await S(t0,now+1),yesterday:await S(t0-d,t0),week:await S(now-7*d,now+1),total:await S(0,now+1),pending:await Q('>=',ms),available:await Q('<',ms),next:nx.toISOString().slice(0,10),history:(await e.DB.prepare("SELECT strftime('%Y-%m',created/1000,'unixepoch') m,SUM(amount) s FROM earnings WHERE creator_id=? AND paid=1 GROUP BY m").bind(u.id).all()).results});}
  if(p=='/api/report-fraud'){const b=await B();return J({message:await warn(e,u,b.reason||'reported')});}
  return J({error:'not found'},404);}};
+export class Room {}
