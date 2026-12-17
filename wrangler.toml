@@ -11,6 +11,11 @@ run_worker_first = true
 name = "ROOM"
 class_name = "Room"
 
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
 [[d1_databases]]
 binding = "DB"
 database_name = "zorva-db"
